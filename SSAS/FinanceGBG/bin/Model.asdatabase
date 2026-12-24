@@ -1,0 +1,740 @@
+{
+  "name": "try2",
+  "compatibilityLevel": 1200,
+  "model": {
+    "culture": "en-US",
+    "dataSources": [
+      {
+        "name": "SqlServer localhost Finance",
+        "connectionString": "Provider=MSOLEDBSQL;Data Source=localhost;Persist Security Info=false;Integrated Security=SSPI;Initial Catalog=Finance",
+        "impersonationMode": "impersonateServiceAccount",
+        "annotations": [
+          {
+            "name": "ConnectionEditUISource",
+            "value": "SqlServer"
+          }
+        ]
+      }
+    ],
+    "tables": [
+      {
+        "name": "DimCard",
+        "columns": [
+          {
+            "name": "CardKey",
+            "dataType": "int64",
+            "sourceColumn": "CardKey",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "CardID",
+            "dataType": "int64",
+            "sourceColumn": "CardID",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "CardBrand",
+            "dataType": "string",
+            "sourceColumn": "CardBrand",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CardType",
+            "dataType": "string",
+            "sourceColumn": "CardType",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "HasChip",
+            "dataType": "boolean",
+            "sourceColumn": "HasChip",
+            "formatString": "\"TRUE\";\"TRUE\";\"FALSE\"",
+            "sourceProviderType": "Boolean"
+          },
+          {
+            "name": "CreditLimit",
+            "dataType": "double",
+            "sourceColumn": "CreditLimit",
+            "sourceProviderType": "Numeric"
+          },
+          {
+            "name": "CardOnDarkWeb",
+            "dataType": "boolean",
+            "sourceColumn": "CardOnDarkWeb",
+            "formatString": "\"TRUE\";\"TRUE\";\"FALSE\"",
+            "sourceProviderType": "Boolean"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimCard",
+            "dataView": "full",
+            "source": {
+              "type": "query",
+              "query": " \t\t\t\tSELECT [DWH].[DimCard].*   FROM [DWH].[DimCard] ",
+              "dataSource": "SqlServer localhost Finance"
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "_TM_ExtProp_QueryDefinition",
+            "value": " \t\t\t\tSELECT [DWH].[DimCard].*   FROM [DWH].[DimCard] "
+          },
+          {
+            "name": "_TM_ExtProp_DbTableName",
+            "value": "DimCard"
+          },
+          {
+            "name": "_TM_ExtProp_DbSchemaName",
+            "value": "DWH"
+          }
+        ]
+      },
+      {
+        "name": "DimDate",
+        "columns": [
+          {
+            "name": "DateKey",
+            "dataType": "int64",
+            "sourceColumn": "DateKey",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "FullDate",
+            "dataType": "dateTime",
+            "sourceColumn": "FullDate",
+            "formatString": "General Date",
+            "sourceProviderType": "DBDate"
+          },
+          {
+            "name": "Year",
+            "dataType": "int64",
+            "sourceColumn": "Year",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "Quarter",
+            "dataType": "int64",
+            "sourceColumn": "Quarter",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "Month",
+            "dataType": "int64",
+            "sourceColumn": "Month",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "MonthName",
+            "dataType": "string",
+            "sourceColumn": "MonthName",
+            "sortByColumn": "Month",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "Day",
+            "dataType": "int64",
+            "sourceColumn": "Day",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "DayName",
+            "dataType": "string",
+            "sourceColumn": "DayName",
+            "sortByColumn": "DayNumber",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "IsWeekend",
+            "dataType": "boolean",
+            "sourceColumn": "IsWeekend",
+            "formatString": "\"TRUE\";\"TRUE\";\"FALSE\"",
+            "sourceProviderType": "Boolean"
+          },
+          {
+            "type": "calculated",
+            "name": "DayNumber",
+            "dataType": "int64",
+            "isDataTypeInferred": true,
+            "expression": "WEEKDAY ( [FullDate], 2 )"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimDate",
+            "dataView": "full",
+            "source": {
+              "type": "query",
+              "query": " \t\t\t\tSELECT [DWH].[DimDate].*   FROM [DWH].[DimDate] ",
+              "dataSource": "SqlServer localhost Finance"
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "_TM_ExtProp_QueryDefinition",
+            "value": " \t\t\t\tSELECT [DWH].[DimDate].*   FROM [DWH].[DimDate] "
+          },
+          {
+            "name": "_TM_ExtProp_DbTableName",
+            "value": "DimDate"
+          },
+          {
+            "name": "_TM_ExtProp_DbSchemaName",
+            "value": "DWH"
+          }
+        ]
+      },
+      {
+        "name": "DimMCC",
+        "columns": [
+          {
+            "name": "MCCKey",
+            "dataType": "int64",
+            "sourceColumn": "MCCKey",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "MCCCode",
+            "dataType": "int64",
+            "sourceColumn": "MCCCode",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "MCCDescription",
+            "dataType": "string",
+            "sourceColumn": "MCCDescription",
+            "sourceProviderType": "WChar"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimMCC",
+            "dataView": "full",
+            "source": {
+              "type": "query",
+              "query": " \t\t\t\tSELECT [DWH].[DimMCC].*   FROM [DWH].[DimMCC] ",
+              "dataSource": "SqlServer localhost Finance"
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "_TM_ExtProp_QueryDefinition",
+            "value": " \t\t\t\tSELECT [DWH].[DimMCC].*   FROM [DWH].[DimMCC] "
+          },
+          {
+            "name": "_TM_ExtProp_DbTableName",
+            "value": "DimMCC"
+          },
+          {
+            "name": "_TM_ExtProp_DbSchemaName",
+            "value": "DWH"
+          }
+        ]
+      },
+      {
+        "name": "DimMerchant",
+        "columns": [
+          {
+            "name": "MerchantKey",
+            "dataType": "int64",
+            "sourceColumn": "MerchantKey",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "MerchantID",
+            "dataType": "int64",
+            "sourceColumn": "MerchantID",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "MerchantCity",
+            "dataType": "string",
+            "sourceColumn": "MerchantCity",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "MerchantState",
+            "dataType": "string",
+            "sourceColumn": "MerchantState",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "Zip",
+            "dataType": "string",
+            "sourceColumn": "Zip",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "Country",
+            "dataType": "string",
+            "sourceColumn": "Country",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "StateCode",
+            "dataType": "string",
+            "sourceColumn": "StateCode",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "IsOnline",
+            "dataType": "boolean",
+            "sourceColumn": "IsOnline",
+            "formatString": "\"TRUE\";\"TRUE\";\"FALSE\"",
+            "sourceProviderType": "Boolean"
+          },
+          {
+            "name": "Location",
+            "dataType": "string",
+            "sourceColumn": "Location",
+            "sourceProviderType": "WChar"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimMerchant",
+            "dataView": "full",
+            "source": {
+              "type": "query",
+              "query": " \t\t\t\tSELECT [DWH].[DimMerchant].*   FROM [DWH].[DimMerchant] ",
+              "dataSource": "SqlServer localhost Finance"
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "_TM_ExtProp_QueryDefinition",
+            "value": " \t\t\t\tSELECT [DWH].[DimMerchant].*   FROM [DWH].[DimMerchant] "
+          },
+          {
+            "name": "_TM_ExtProp_DbTableName",
+            "value": "DimMerchant"
+          },
+          {
+            "name": "_TM_ExtProp_DbSchemaName",
+            "value": "DWH"
+          }
+        ]
+      },
+      {
+        "name": "DimUser",
+        "columns": [
+          {
+            "name": "UserKey",
+            "dataType": "int64",
+            "sourceColumn": "UserKey",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "UserID",
+            "dataType": "int64",
+            "sourceColumn": "UserID",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "CurrentAge",
+            "dataType": "int64",
+            "sourceColumn": "CurrentAge",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "AgeGroup",
+            "dataType": "string",
+            "sourceColumn": "AgeGroup",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "Gender",
+            "dataType": "string",
+            "sourceColumn": "Gender",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "YearlyIncome",
+            "dataType": "double",
+            "sourceColumn": "YearlyIncome",
+            "sourceProviderType": "Numeric"
+          },
+          {
+            "name": "TotalDebt",
+            "dataType": "double",
+            "sourceColumn": "TotalDebt",
+            "sourceProviderType": "Numeric"
+          },
+          {
+            "name": "CreditScore",
+            "dataType": "int64",
+            "sourceColumn": "CreditScore",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "NumCreditCards",
+            "dataType": "int64",
+            "sourceColumn": "NumCreditCards",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "CreditBand",
+            "dataType": "string",
+            "sourceColumn": "CreditBand",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "type": "calculated",
+            "name": "CreditBand Sort",
+            "dataType": "int64",
+            "isDataTypeInferred": true,
+            "expression": "SWITCH ( [CreditBand], \"Poor\", 1, \"Fair\", 2, \"Good\", 3, \"Very Good\", 4, \"Exceptional\", 5 )"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimUser",
+            "dataView": "full",
+            "source": {
+              "type": "query",
+              "query": " \t\t\t\tSELECT [DWH].[DimUser].*   FROM [DWH].[DimUser] ",
+              "dataSource": "SqlServer localhost Finance"
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "_TM_ExtProp_QueryDefinition",
+            "value": " \t\t\t\tSELECT [DWH].[DimUser].*   FROM [DWH].[DimUser] "
+          },
+          {
+            "name": "_TM_ExtProp_DbTableName",
+            "value": "DimUser"
+          },
+          {
+            "name": "_TM_ExtProp_DbSchemaName",
+            "value": "DWH"
+          }
+        ]
+      },
+      {
+        "name": "Error Type List",
+        "columns": [
+          {
+            "type": "calculatedTableColumn",
+            "name": "Error Type",
+            "dataType": "string",
+            "isNameInferred": true,
+            "isDataTypeInferred": true,
+            "sourceColumn": "[Error Type]"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "CalculatedTable 1",
+            "source": {
+              "type": "calculated",
+              "expression": [
+                "DATATABLE (",
+                "    \"Error Type\", STRING,",
+                "    { { \"Insufficient Balance\" }, { \"Bad PIN\" }, { \"Technical Glitch\" }, { \"Bad Card Number\" },",
+                "      { \"Bad CVV\" }, { \"Bad Expiration\" }, { \"Bad Zipcode\" } }",
+                ")"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "DimJunk",
+        "columns": [
+          {
+            "name": "JunkKey",
+            "dataType": "int64",
+            "sourceColumn": "JunkKey",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "UseChip",
+            "dataType": "string",
+            "sourceColumn": "UseChip",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "TransactionType",
+            "dataType": "string",
+            "sourceColumn": "TransactionType",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "FraudStatus",
+            "dataType": "string",
+            "sourceColumn": "FraudStatus",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "HasError",
+            "dataType": "boolean",
+            "sourceColumn": "HasError",
+            "formatString": "\"TRUE\";\"TRUE\";\"FALSE\"",
+            "sourceProviderType": "Boolean"
+          },
+          {
+            "name": "ErrorType",
+            "dataType": "string",
+            "sourceColumn": "ErrorType",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "Err_InsufficientBalance",
+            "dataType": "boolean",
+            "sourceColumn": "Err_InsufficientBalance",
+            "formatString": "\"TRUE\";\"TRUE\";\"FALSE\"",
+            "sourceProviderType": "Boolean"
+          },
+          {
+            "name": "Err_BadPIN",
+            "dataType": "boolean",
+            "sourceColumn": "Err_BadPIN",
+            "formatString": "\"TRUE\";\"TRUE\";\"FALSE\"",
+            "sourceProviderType": "Boolean"
+          },
+          {
+            "name": "Err_TechnicalGlitch",
+            "dataType": "boolean",
+            "sourceColumn": "Err_TechnicalGlitch",
+            "formatString": "\"TRUE\";\"TRUE\";\"FALSE\"",
+            "sourceProviderType": "Boolean"
+          },
+          {
+            "name": "Err_BadCardNumber",
+            "dataType": "boolean",
+            "sourceColumn": "Err_BadCardNumber",
+            "formatString": "\"TRUE\";\"TRUE\";\"FALSE\"",
+            "sourceProviderType": "Boolean"
+          },
+          {
+            "name": "Err_BadExpiration",
+            "dataType": "boolean",
+            "sourceColumn": "Err_BadExpiration",
+            "formatString": "\"TRUE\";\"TRUE\";\"FALSE\"",
+            "sourceProviderType": "Boolean"
+          },
+          {
+            "name": "Err_BadCVV",
+            "dataType": "boolean",
+            "sourceColumn": "Err_BadCVV",
+            "formatString": "\"TRUE\";\"TRUE\";\"FALSE\"",
+            "sourceProviderType": "Boolean"
+          },
+          {
+            "name": "Err_BadZipcode",
+            "dataType": "boolean",
+            "sourceColumn": "Err_BadZipcode",
+            "formatString": "\"TRUE\";\"TRUE\";\"FALSE\"",
+            "sourceProviderType": "Boolean"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimJunk",
+            "dataView": "full",
+            "source": {
+              "type": "query",
+              "query": " \t\t\t\tSELECT [DWH].[DimJunk].*   FROM [DWH].[DimJunk] ",
+              "dataSource": "SqlServer localhost Finance"
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "_TM_ExtProp_QueryDefinition",
+            "value": " \t\t\t\tSELECT [DWH].[DimJunk].*   FROM [DWH].[DimJunk] "
+          },
+          {
+            "name": "_TM_ExtProp_DbTableName",
+            "value": "DimJunk"
+          },
+          {
+            "name": "_TM_ExtProp_DbSchemaName",
+            "value": "DWH"
+          }
+        ]
+      },
+      {
+        "name": "FactTransactions",
+        "columns": [
+          {
+            "name": "TransactionID",
+            "dataType": "int64",
+            "sourceColumn": "TransactionID",
+            "sourceProviderType": "BigInt"
+          },
+          {
+            "name": "DateKey",
+            "dataType": "int64",
+            "sourceColumn": "DateKey",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "UserKey",
+            "dataType": "int64",
+            "sourceColumn": "UserKey",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "CardKey",
+            "dataType": "int64",
+            "sourceColumn": "CardKey",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "MCCKey",
+            "dataType": "int64",
+            "sourceColumn": "MCCKey",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "MerchantKey",
+            "dataType": "int64",
+            "sourceColumn": "MerchantKey",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "JunkKey",
+            "dataType": "int64",
+            "sourceColumn": "JunkKey",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "Amount",
+            "dataType": "double",
+            "sourceColumn": "Amount",
+            "sourceProviderType": "Numeric"
+          },
+          {
+            "name": "ErrorCount",
+            "dataType": "int64",
+            "sourceColumn": "ErrorCount",
+            "sourceProviderType": "UnsignedTinyInt"
+          },
+          {
+            "name": "TxnHour",
+            "dataType": "int64",
+            "sourceColumn": "TxnHour",
+            "sourceProviderType": "UnsignedTinyInt"
+          },
+          {
+            "type": "calculated",
+            "name": "AmountBand",
+            "dataType": "string",
+            "isDataTypeInferred": true,
+            "expression": [
+              "SWITCH (",
+              "    TRUE (),",
+              "    FactTransactions[Amount] < 0,   \"Refund\",",
+              "    FactTransactions[Amount] < 20,  \"Under 20\",",
+              "    FactTransactions[Amount] < 100, \"20–100\",",
+              "    FactTransactions[Amount] < 250, \"100–250\",",
+              "    FactTransactions[Amount] < 500, \"250–500\",",
+              "    \"500+\"",
+              ")"
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "FactTransactions",
+            "dataView": "full",
+            "source": {
+              "type": "query",
+              "query": " \t\t\t\tSELECT [DWH].[FactTransactions].*   FROM [DWH].[FactTransactions] ",
+              "dataSource": "SqlServer localhost Finance"
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Total Sales",
+            "expression": " SUM(FactTransactions[Amount])"
+          },
+          {
+            "name": "Avg Credit Score",
+            "expression": " AVERAGE ( DimUser[CreditScore] )"
+          },
+          {
+            "name": "Avg Credit Limit",
+            "expression": " AVERAGE ( DimCard[CreditLimit] )"
+          },
+          {
+            "name": "Active Merchants",
+            "expression": " COUNTROWS ( SUMMARIZE ( FactTransactions, DimMerchant[MerchantID] ) )"
+          }
+        ],
+        "annotations": [
+          {
+            "name": "_TM_ExtProp_QueryDefinition",
+            "value": " \t\t\t\tSELECT [DWH].[FactTransactions].*   FROM [DWH].[FactTransactions] "
+          },
+          {
+            "name": "_TM_ExtProp_DbTableName",
+            "value": "FactTransactions"
+          },
+          {
+            "name": "_TM_ExtProp_DbSchemaName",
+            "value": "DWH"
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "98d9b0e6-4938-4609-b302-62cdcfc842cb",
+        "fromTable": "FactTransactions",
+        "fromColumn": "CardKey",
+        "toTable": "DimCard",
+        "toColumn": "CardKey"
+      },
+      {
+        "name": "7e6d2f79-98bf-47fc-9c23-689e03cd83cf",
+        "fromTable": "FactTransactions",
+        "fromColumn": "MerchantKey",
+        "toTable": "DimMerchant",
+        "toColumn": "MerchantKey"
+      },
+      {
+        "name": "2f492dc2-ae69-45e4-9795-76718dad5200",
+        "fromTable": "FactTransactions",
+        "fromColumn": "JunkKey",
+        "toTable": "DimJunk",
+        "toColumn": "JunkKey"
+      },
+      {
+        "name": "789d3494-7a28-4231-9a63-50c4e960f4a4",
+        "fromTable": "FactTransactions",
+        "fromColumn": "DateKey",
+        "toTable": "DimDate",
+        "toColumn": "DateKey"
+      },
+      {
+        "name": "6a89892a-8358-4cdb-9acf-7f39a5748284",
+        "fromTable": "FactTransactions",
+        "fromColumn": "MCCKey",
+        "toTable": "DimMCC",
+        "toColumn": "MCCKey"
+      },
+      {
+        "name": "c394cd9b-4007-4b38-a03f-29005967f83c",
+        "fromTable": "FactTransactions",
+        "fromColumn": "UserKey",
+        "toTable": "DimUser",
+        "toColumn": "UserKey"
+      }
+    ],
+    "annotations": [
+      {
+        "name": "ClientCompatibilityLevel",
+        "value": "400"
+      }
+    ]
+  }
+}
