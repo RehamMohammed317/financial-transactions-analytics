@@ -1,0 +1,22 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.37906.3 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{C9674DCB-5085-4A16-B785-4C70DD1589BD}") = "Finance_GBG", "Finance_GBG\Finance_GBG.dtproj", "{3F88A6CD-3932-5100-1F18-44097F0A7BAB}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Development|Default = Development|Default
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{3F88A6CD-3932-5100-1F18-44097F0A7BAB}.Development|Default.ActiveCfg = Development
+		{3F88A6CD-3932-5100-1F18-44097F0A7BAB}.Development|Default.Build.0 = Development
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {9DFD2ED7-AE91-4ADD-BEA7-19F4CC7DD11A}
+	EndGlobalSection
+EndGlobal
