@@ -1,0 +1,8 @@
+C:\Users\LENOVO\source\repos\try2\try2\bin\Model.asdatabase
+C:\Users\LENOVO\source\repos\try2\try2\bin\Model.deploymenttargets
+C:\Users\LENOVO\source\repos\try2\try2\bin\Model.deploymentoptions
+C:\Users\LENOVO\source\repos\try2\try2\obj\Development\try2.smproj.AssemblyReference.cache
+C:\Users\LENOVO\source\repos\try2\try2\obj\Development\try2.smproj.CoreCompileInputs.cache
+C:\Users\LENOVO\source\repos\try2\try2\obj\Development\Model.asdatabase
+C:\Users\LENOVO\source\repos\try2\try2\obj\Development\Model.deploymentoptions
+C:\Users\LENOVO\source\repos\try2\try2\obj\Development\Model.deploymenttargets
