@@ -1,0 +1,12 @@
+﻿<?xml version="1.0"?>
+<DTS:ConnectionManager xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:ObjectName="localhost Finance"
+  DTS:DTSID="{3778C514-F667-4FB3-9B27-2809BE66C713}"
+  DTS:CreationName="OLEDB">
+  <DTS:ObjectData>
+    <DTS:ConnectionManager
+      DTS:ConnectRetryCount="1"
+      DTS:ConnectRetryInterval="5"
+      DTS:ConnectionString="Data Source=localhost;Initial Catalog=Finance;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Auto Translate=False;Application Name=SSIS-Finance_GBG-{3778C514-F667-4FB3-9B27-2809BE66C713}localhost\REHAM.Finance;" />
+  </DTS:ObjectData>
+</DTS:ConnectionManager>
